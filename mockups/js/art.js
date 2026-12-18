@@ -138,7 +138,9 @@
 
   /** Paint a drawing into a canvas element.
    *  uw×uh is the drawing's size in units, cssW its on-page width in px.
-   *  opt.sprite: transparent drawing that should get pixel outlines. */
+   *  opt.sprite: transparent drawing that should get pixel outlines.
+   *  opt.after(ctx, {W, H, ppu}): pixel styles only, runs on the finished
+   *  native-resolution canvas (used to place hand-pixeled sprites). */
   ART.paint = function (canvas, styleId, uw, uh, cssW, fn, opt = {}) {
     const S = ART.style(styleId);
     const ctx = canvas.getContext('2d');
@@ -155,6 +157,8 @@
       fn(ctx, S);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       pixelate(canvas, S, !!opt.sprite);
+      // hand-pixeled sprites go on after quantizing, so their colors stay exact
+      if (opt.after) opt.after(ctx, { W, H, ppu });
     } else {
       const dpr = 2, ppu = (cssW * dpr) / uw;
       canvas.width = Math.round(uw * ppu); canvas.height = Math.round(uh * ppu);
@@ -595,8 +599,7 @@
   ART.drawHatching = function (ctx, S, sp, dino) {
     const e = ART.EGGS[sp], cx = 30, cy = 66 - e.h * 0.5;
     const s = 0.5, k = 1;
-    ctx.save(); ctx.translate(cx - 66 * s, 66 - G * s - 17); ctx.scale(s, s);
-    ART.drawDino(ctx, S, dino, k); ctx.restore();
+    if (dino) { ctx.save(); ctx.translate(cx - 66 * s, 66 - G * s - 17); ctx.scale(s, s); ART.drawDino(ctx, S, dino, k); ctx.restore(); }
     const cutY = cy - e.h * 0.02;
     const shell = P(); const y0 = cy + e.h * 0.08;
     shell.moveTo(cx - e.w / 2, cutY);
@@ -895,7 +898,7 @@
   }
   function dung(ctx, S, x, y) { ART.sprite(ctx, S, x - 6, y - 11, 0.3, 40, 40, ICONS.dung); }
 
-  ART.ranchScene = function (ctx, S) {
+  ART.ranchScene = function (ctx, S, o = {}) {
     const W = 480;
     sky(ctx, S, W, 160);
     ctx.fillStyle = S.c('#fff4b8'); ctx.fill(ell(410, 36, 15, 15));
@@ -925,6 +928,11 @@
     grassTufts(ctx, S, 168, 268, 70, 21);
     ART.sprite(ctx, S, 452, 150, 0.5, 60, 100, (c, s) => ART.horsetail(c, s, 2));
     dung(ctx, S, 108, 250);
+    if (o.bare) { // the caller places its own dinosaurs
+      ART.sprite(ctx, S, -6, 236, 0.7, 80, 50, ART.groundFern);
+      ART.sprite(ctx, S, 432, 240, 0.7, 80, 50, ART.groundFern);
+      return;
+    }
     // dinosaurs, back to front
     const D = ART.DINOS;
     ART.placeDino(ctx, S, D.marlin, 'adult', 402, 206, 1, true);
@@ -1039,6 +1047,7 @@
       ctx.fillStyle = '#8bd05a'; ctx.fill(ell(70, 104, 80, 18));
     }
     if (S.id === 'field') { ctx.fillStyle = 'rgba(74,51,34,.18)'; ctx.fill(ell(70, 96, 46, 5)); }
+    if (opts.bare) return;
     const d = ART.DINOS[key], st = ART.STAGE[stage];
     const s = opts.scale || 1.05;
     ART.sprite(ctx, S, 70 - 62 * s + (opts.dx || 0), 96 - G * s, s, 120, 100, (c, s2) => ART.drawDino(c, s2, d, st.k));

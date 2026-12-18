@@ -55,6 +55,13 @@
       case 'egg': return [60, 70, (c, S) => ART.basketEgg(c, S, a), { sprite: true }];
       case 'icon': return [40, 40, (c, S) => ART.icon(c, S, a), { sprite: true }];
       case 'packet': return [40, 40, (c, S) => ART.packet(c, S, a), { sprite: true }];
+      // handheld: hand-pixeled sprites placed on the finished pixel canvas
+      case 'hhranch': return [480, 168, (c, S) => { c.translate(0, -98); ART.ranchScene(c, S, { bare: true }); }, { after: ART.pix.ranch }];
+      case 'hhport': return [140, 110, (c, S) => ART.portrait(c, S, 'biscuit', 'hatchling', { bare: true }), { after: ART.pix.portrait('oviraptor', 'hatchling') }];
+      case 'hhinc': {
+        const o = C.incs[+a];
+        return [120, 110, (c, S) => ART.incubator(c, S, { ...o, dino: null, tilt: o.warmth < 30 ? -0.08 : 0 }), o.hatching ? { after: ART.pix.hatch(o.sp) } : {}];
+      }
       case 'dino': return [120, 100, (c, S) => ART.drawDino(c, S, ART.DINOS[a], ART.STAGE[b].k), { sprite: true }];
       case 'horsetail': return [60, 100, (c, S) => ART.horsetail(c, S, 2), { sprite: true }];
     }
@@ -123,23 +130,20 @@
   const hand = {
     ranch: () => `
       ${hhHud('RANCH')}
-      <div class="hh-main">
-        <div class="hh-scene win">${cv('ranch', 604)}</div>
-        <div class="hh-side win">
-          <div class="hh-port">${cv('portrait', 160)}</div>
-          <p class="hh-name">BISCUIT</p>
-          <p class="hh-sub">OVIRAPTOR &middot; HATCHLING</p>
-          <div class="hh-stats">${stats()}</div>
+      <div class="hh-scene hh-wide win">${cv('hhranch', 916)}</div>
+      <div class="hh-bottom hh-low">
+        <div class="hh-port win">${cv('hhport', 132)}</div>
+        <div class="hh-info win">
+          <p class="hh-name">BISCUIT <span class="hh-sub">OVIRAPTOR &middot; HATCHLING &middot; ${up(C.sel.trait)}</span></p>
+          <p class="hh-mood">${C.sel.mood}</p>
+          <div class="hh-stats hh-two">${stats()}</div>
         </div>
-      </div>
-      <div class="hh-bottom">
-        <div class="hh-dlg win"><p>${C.sel.mood}</p><span class="hh-more">&#9660;</span></div>
         ${hhCmd(['FEED', 'PLAY', 'WASH', 'INFO'])}
       </div>`,
     hatchery: () => `
       ${hhHud('HATCH')}
       <div class="hh-main hh-incs">${C.incs.map((o, i) => `
-        <div class="hh-inc win ${i === 1 ? 'sel' : ''}">${cv('inc:' + i, 268)}
+        <div class="hh-inc win ${i === 1 ? 'sel' : ''}">${cv('hhinc:' + i, 268)}
           <p class="hh-name">${up(o.name)}</p>
           <div class="st"><span class="sl">WARM</span>${bar(o.warmth)}</div>
           <div class="st"><span class="sl">GROW</span>${bar(o.prog)}</div>

@@ -3,7 +3,7 @@
   const S = window.SCREENS;
   const $ = (id) => document.getElementById(id);
   const grid = $('grid'), lb = $('lb'), stage = $('lb-stage');
-  const view = { mode: 'screen', screen: 'ranch', style: 'retro' };
+  const view = { mode: 'sprites', screen: 'ranch', style: 'handheld' };
   let items = [], lbIndex = -1, queue = [], timer = 0;
 
   const styleOf = (id) => S.STYLES.find((s) => s.id === id);
@@ -24,8 +24,37 @@
     timer = setTimeout(pump, 16);
   }
 
+  /** One sprite on a small sky-and-grass backdrop, drawn at native size (CSS scales it up). */
+  function spriteCanvas(sp, st) {
+    const src = window.ART.pix.canvasOf(sp, st, false), pad = 6;
+    const c = document.createElement('canvas');
+    c.width = src.width + pad * 2; c.height = src.height + pad + 5;
+    const x = c.getContext('2d'), gy = pad + src.height;
+    x.fillStyle = '#9ee2f5'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#8ccf4f'; x.fillRect(0, gy - 4, c.width, c.height);
+    x.fillStyle = '#4f9a3a'; for (let i = 0; i < c.width; i += 8) x.fillRect(i + ((i / 8) % 2) * 4, gy - 2, 3, 1);
+    window.ART.pix.place(x, sp, st, c.width / 2, gy - 1, false);
+    c.className = 'spr'; c.style.setProperty('--w', c.width); c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', `${st} ${sp}, pixel sprite`);
+    return c;
+  }
+  function renderSprites() {
+    $('pick').hidden = true;
+    grid.className = 'sprites';
+    grid.innerHTML = window.DEX.map((d) => `
+      <article class="dex">
+        <h2>${d.name} <i>${d.latin}</i></h2><p>${d.when}</p>
+        <div class="strip" data-sp="${d.sp}">${['adult', 'juvenile', 'hatchling'].map((st) => `<figure data-st="${st}"><figcaption>${st[0].toUpperCase() + st.slice(1)} · ${window.SPRITES[d.sp][st].w}×${window.SPRITES[d.sp][st].h} px</figcaption></figure>`).join('')}</div>
+        <ul>${d.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
+        <p class="young">${d.young}</p>
+      </article>`).join('');
+    grid.querySelectorAll('.strip').forEach((s) => s.querySelectorAll('figure').forEach((f) => f.prepend(spriteCanvas(s.dataset.sp, f.dataset.st))));
+  }
+
   function render() {
-    seg($('mode'), [{ id: 'screen', name: 'Compare one screen' }, { id: 'style', name: 'Flip through a style' }], view.mode, (v) => (view.mode = v));
+    seg($('mode'), [{ id: 'sprites', name: 'Dinosaur sprites' }, { id: 'screen', name: 'Compare one screen' }, { id: 'style', name: 'Flip through a style' }], view.mode, (v) => (view.mode = v));
+    if (view.mode === 'sprites') return renderSprites();
+    $('pick').hidden = false;
     if (view.mode === 'screen') seg($('pick'), S.LIST, view.screen, (v) => (view.screen = v));
     else seg($('pick'), S.STYLES, view.style, (v) => (view.style = v));
 

@@ -84,6 +84,17 @@
 .handheld .hh-row{display:flex;align-items:center;gap:8px;padding:3px 6px;font-size:13px}
 .handheld .hh-row span{flex:1}.handheld .hh-row b{font-size:15px}
 .handheld .hh-row.on{background:#ffe6a8;outline:3px solid #1a1c2c}
+.handheld .hh-wide{padding:6px;flex:none;width:100%}
+.handheld .hh-low{gap:10px}
+.handheld .hh-low .hh-port{border:4px solid #1a1c2c;padding:6px;align-self:stretch;display:grid;place-items:center}
+.handheld .hh-info{flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.handheld .hh-info .hh-name{font-size:18px}
+.handheld .hh-info .hh-name .hh-sub{margin-left:8px}
+.handheld .hh-mood{font-size:14px;color:#333c57}
+.handheld .hh-two{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:4px}
+.handheld .hh-two .st .sl{width:84px;font-size:12px}
+.handheld .hh-two .bar{height:10px}
+.handheld .hh-low .hh-cmd{width:230px}
 .handheld .hh-tip{margin-top:auto;text-align:left!important;line-height:1.4}
 
 /* =================== 2000s PET SITE =================== */

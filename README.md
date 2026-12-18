@@ -39,6 +39,15 @@ The output is an indexed pixel grid that can be edited dot by dot. Run `node too
 
 Adults are 127–161 px long. Hatchlings are 52–70 px long, with bigger heads and eyes, shorter snouts and stage-specific horns, crests and sails.
 
+### Round 3 test: cleaned-up reference art
+
+The user's own pixel-art references are in `tools/sprites/refs/`. The Triceratops adult is being redone from its reference as a test:
+
+1. `import_ref.py` cuts the animal out and samples it onto a 200 px grid. It sorts each cell into skin, stripe or cream, using cream and stripe zones drawn by hand in `refs/triceratops-zones.json`. Each material is shaded on its own color ramp, with a light checker texture where two shades meet. Stripes are smoothed into clean bands. The result is `hand/triceratops-adult.base.txt`.
+2. `hand/triceratops-adult.edits` holds the hand edits, pixel by pixel: the eye, the open mouth and the frill's bony points.
+3. `apply_edits.py` combines the two into `hand/triceratops-adult.txt`, the finished grid.
+4. `view_hand.py` renders any grid zoomed, with an optional coordinate grid for editing.
+
 ### Roster in the mockups
 
 - **Dinosaurs:** Triceratops, Parasaurolophus, Dilophosaurus, Oviraptor and Spinosaurus, drawn "cute but accurate":

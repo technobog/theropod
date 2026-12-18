@@ -1,0 +1,26 @@
+# Hand edits on top of the imported reference (x y chars; "_" keeps a pixel).
+# eye: brow line, yellow iris, 2x2 pupil, highlight, lower lid
+34 36 30000004
+34 37 0fe00ee0
+34 38 0ee00ee0
+34 39 30eeee04
+34 40 43000044
+# open mouth: dark red throat, pink tongue
+22 55 gghhhgg
+18 56 000ghhg
+# frill: cream epoccipitals (small bony points) along the right rim
+74 12 c
+73 13 cdd0
+74 14 b
+78 17 c
+77 18 cdd0
+78 19 b
+77 23 c
+76 24 cdd
+77 25 b
+77 29 c
+76 30 cdd
+77 31 b
+77 35 c
+76 36 cdd
+77 37 b

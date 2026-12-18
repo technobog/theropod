@@ -1,0 +1,206 @@
+/* Theropod — the four style skins. Every mockup is a fixed 960×600 frame. */
+.m{width:960px;height:600px;position:relative;overflow:hidden;box-sizing:border-box;text-align:left}
+.m *{box-sizing:border-box}
+.m p,.m h2,.m h3,.m h4,.m figure,.m ul{margin:0}
+.m canvas{display:block}
+.m .st{display:flex;align-items:center;gap:8px}
+.m .bar{display:inline-block;position:relative;flex:1}
+.m .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v)}
+
+/* =================== RETRO DOS =================== */
+.retro{background:#000;color:#aaa;font:22px/1 'VT323',monospace;padding:0 18px}
+.retro .r-bar{display:flex;justify-content:space-between;background:#0000aa;color:#fff;margin:0 -18px;padding:5px 18px 3px;height:30px}
+.retro .r-pic{border:3px double #55ffff;margin-top:8px;padding:0}
+.retro .r-pic canvas{width:100%!important}
+.retro .r-low{display:flex;gap:16px;margin-top:10px}
+.retro .r-port{border:2px solid #aaa;height:fit-content}
+.retro .r-txt{flex:1;display:flex;flex-direction:column;gap:5px}
+.retro .r-hi{color:#fff}
+.retro .r-c{color:#55ffff}
+.retro .r-stats{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px}
+.retro .st .sl{width:118px}
+.retro .st .sv{width:40px;text-align:right;color:#fff}
+.retro .bar{height:13px;background:repeating-linear-gradient(90deg,#555 0 9px,#000 9px 12px)}
+.retro .bar i{background:repeating-linear-gradient(90deg,currentColor 0 9px,#000 9px 12px)}
+.retro .bar.hi{color:#55ff55}.retro .bar.mid{color:#ffff55}.retro .bar.lo{color:#ff5555}
+.retro .r-menu{color:#aaa;margin-top:4px}
+.retro .r-menu b{color:#ffff55;font-weight:normal}
+.retro .r-ask{color:#fff}
+.retro .cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.retro .r-title{text-align:center;color:#55ffff;font-weight:normal;font-size:24px;margin:10px 0 8px}
+.retro .r-incs{display:flex;justify-content:space-between}
+.retro .r-inc{width:284px;display:flex;flex-direction:column;gap:4px}
+.retro .r-inc canvas{border:2px solid #aaa}
+.retro .r-inc .sl{width:76px}
+.retro .r-state.ok{color:#55ff55}.retro .r-state.bad{color:#ff5555;animation:blink 1s steps(1) infinite}.retro .r-state.hot{color:#ffff55}.retro .r-state.dim{color:#555}
+.retro .r-low2{flex-direction:column;gap:5px;margin-top:8px}
+.retro .r-basket{display:flex;align-items:center;gap:18px}
+.retro .r-egg{display:flex;align-items:center;gap:6px;color:#fff}
+.retro .r-low3{flex-direction:column;gap:5px}
+.retro .r-beds{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;white-space:pre}
+.retro .r-beds b{color:#ffff55;font-weight:normal}
+.retro .r-beds .r-state{margin-left:6px}
+
+/* =================== HANDHELD PIXEL =================== */
+.handheld{background:#f2d3a0;font:15px/1.25 'Pixelify Sans',monospace;color:#1a1c2c;padding:12px;display:flex;flex-direction:column;gap:10px;
+  background-image:linear-gradient(45deg,#e8c48a 25%,transparent 25%,transparent 75%,#e8c48a 75%),linear-gradient(45deg,#e8c48a 25%,transparent 25%,transparent 75%,#e8c48a 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.handheld .win{background:#fff3d6;border:4px solid #1a1c2c;box-shadow:inset 0 0 0 3px #94b0c2,inset 0 0 0 5px #fff3d6;
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px);padding:10px}
+.handheld .hh-hud{display:flex;align-items:center;gap:18px;height:48px;padding:6px 12px;font-weight:600}
+.handheld .hh-amber{display:flex;align-items:center;gap:6px;font-size:18px}
+.handheld .hh-time{color:#566c86}
+.handheld nav{margin-left:auto;display:flex;gap:6px}
+.handheld nav span{padding:3px 8px;border:3px solid #1a1c2c;background:#94b0c2;color:#1a1c2c;font-size:13px}
+.handheld nav span.on{background:#f5b041}
+.handheld .hh-main{display:flex;gap:10px;height:362px}
+.handheld .hh-scene{padding:6px;width:624px;flex:none}
+.handheld .hh-side{flex:1;display:flex;flex-direction:column;gap:5px}
+.handheld .hh-port{border:3px solid #1a1c2c;width:fit-content;align-self:center}
+.handheld .hh-name{font-size:19px;font-weight:600}
+.handheld .hh-sub{font-size:12px;color:#566c86}
+.handheld .hh-side .hh-name,.handheld .hh-side .hh-sub{text-align:center}
+.handheld .hh-stats{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.handheld .st .sl{width:96px;font-size:13px}
+.handheld .st .sv{width:28px;text-align:right;font-size:13px}
+.handheld .bar{height:12px;background:#333c57;border:2px solid #1a1c2c}
+.handheld .bar i{background:currentColor;box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+.handheld .bar.hi{color:#4f9a3a}.handheld .bar.mid{color:#f5b041}.handheld .bar.lo{color:#c73a3a}
+.handheld .hh-bottom{display:flex;gap:10px;flex:1}
+.handheld .hh-dlg{flex:1;font-size:21px;line-height:1.35;position:relative;padding:14px 18px}
+.handheld .hh-more{position:absolute;right:16px;bottom:10px;animation:blink 1s steps(1) infinite}
+.handheld .hh-cmd{width:274px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:10px 8px;font-size:19px;font-weight:600;padding:14px 12px}
+.handheld .hh-cmd span{position:relative;padding-left:20px}
+.handheld .hh-cmd i{position:absolute;left:0;font-style:normal;color:#c73a3a}
+.handheld .hh-incs{justify-content:space-between}
+.handheld .hh-inc{width:302px;display:flex;flex-direction:column;gap:6px;padding:12px 13px}
+.handheld .hh-inc canvas{border:3px solid #1a1c2c}
+.handheld .hh-inc.sel{background:#ffe6a8}
+.handheld .hh-inc .hh-name{font-size:15px}
+.handheld .hh-inc .sl{width:48px}
+.handheld .hh-basket{width:170px;text-align:center}
+.handheld .hh-basket div{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.handheld .hh-basket+.hh-cmd{width:150px;grid-template-columns:1fr}
+.handheld .hh-row{display:flex;align-items:center;gap:8px;padding:3px 6px;font-size:13px}
+.handheld .hh-row span{flex:1}.handheld .hh-row b{font-size:15px}
+.handheld .hh-row.on{background:#ffe6a8;outline:3px solid #1a1c2c}
+.handheld .hh-tip{margin-top:auto;text-align:left!important;line-height:1.4}
+
+/* =================== 2000s PET SITE =================== */
+.petsite{background:#fff8dc;font:12px/1.4 Verdana,Geneva,sans-serif;color:#333;
+  background-image:radial-gradient(#f2e3a8 1.5px,transparent 1.5px);background-size:14px 14px}
+.petsite .ps-ban{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  background:linear-gradient(#5cc449,#23863a);border-bottom:4px solid #155c26;position:relative;overflow:hidden}
+.petsite .ps-ban:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120px 40px at 10% 100%,rgba(0,60,10,.35),transparent),radial-gradient(ellipse 160px 50px at 60% 110%,rgba(0,60,10,.3),transparent),radial-gradient(ellipse 90px 30px at 95% 0,rgba(255,255,255,.25),transparent)}
+.petsite .ps-logo{font:50px/1 'Chewy',cursive;color:#ffe14a;-webkit-text-stroke:2px #155c26;text-shadow:3px 3px 0 #155c26,0 0 14px rgba(255,255,180,.5);position:relative;transform:rotate(-2deg)}
+.petsite .ps-logo small{display:block;font-size:17px;color:#fff;-webkit-text-stroke:0;text-shadow:1px 1px 0 #155c26;margin:2px 0 0 6px}
+.petsite .ps-user{position:relative;background:#fff;border:2px solid #155c26;border-radius:12px;padding:7px 12px;display:flex;flex-direction:column;gap:2px;font-size:11px;box-shadow:2px 2px 0 rgba(0,0,0,.2)}
+.petsite .ps-user b{color:#23863a;font-size:12px}
+.petsite .ps-user span{display:flex;align-items:center;gap:4px}
+.petsite .ps-nav{display:flex;gap:4px;padding:6px 12px 0;background:#155c26}
+.petsite .ps-nav span{padding:5px 14px 6px;border-radius:10px 10px 0 0;background:linear-gradient(#ffd27a,#f08a1c);color:#5a2a00;font-weight:bold;font-size:12px;border:1px solid #a85a00;border-bottom:0}
+.petsite .ps-nav span.on{background:linear-gradient(#fff,#fff8dc);color:#23863a}
+.petsite .ps-body{display:flex;gap:10px;padding:10px 12px;height:458px}
+.petsite .ps-left{width:178px;display:flex;flex-direction:column;gap:10px}
+.petsite .ps-mid{width:476px;display:flex;flex-direction:column;gap:10px}
+.petsite .ps-mid.ps-wide{flex:1}
+.petsite .ps-right{flex:1;display:flex;flex-direction:column;gap:10px}
+.petsite .ps-box{background:#fff;border:2px solid #3a8fd0;border-radius:10px;overflow:hidden;box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.petsite .ps-box h3{font:18px/1 'Chewy',cursive;color:#fff;background:linear-gradient(#69bdf4,#2f86cf);padding:6px 10px 5px;text-shadow:1px 1px 0 #1a5a90;font-weight:normal;letter-spacing:.3px}
+.petsite .ps-in{padding:8px}
+.petsite .ps-mid canvas{border:2px solid #3a8fd0;border-radius:6px}
+.petsite .ps-hint{margin-top:6px;font-size:11px;color:#666}
+.petsite .ps-hint a{color:#1a64b0;text-decoration:underline;margin-left:8px;font-weight:bold}
+.petsite .ps-dino{padding:4px 6px;border-bottom:1px dotted #bcd}
+.petsite .ps-dino b{display:block;color:#1a64b0}
+.petsite .ps-dino span{font-size:10px;color:#777}
+.petsite .ps-dino.on{background:#fff3b0;border-radius:6px}
+.petsite .ps-dino.ok span{color:#23863a;font-weight:bold}.petsite .ps-dino.dim b{color:#999}
+.petsite .ps-news{font-size:11px;padding:3px 0 5px;border-bottom:1px dotted #bcd}
+.petsite .ps-news:before{content:"\2605 ";color:#f08a1c}
+.petsite .ps-port{border-radius:10px;overflow:hidden;border:2px solid #3a8fd0;width:fit-content;margin:0 auto}
+.petsite .ps-sub{text-align:center;font-size:11px;color:#555;margin:5px 0}
+.petsite .ps-stats{display:flex;flex-direction:column;gap:4px}
+.petsite .st .sl{width:78px;font-size:11px;font-weight:bold;color:#555}
+.petsite .st .sv{width:24px;font-size:10px;text-align:right}
+.petsite .bar{height:12px;background:#e6e6e6;border-radius:6px;border:1px solid #aaa;overflow:hidden}
+.petsite .bar i{border-radius:6px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0) 50%,rgba(0,0,0,.08)),currentColor}
+.petsite .bar.hi{color:#4cc23a}.petsite .bar.mid{color:#ffb52e}.petsite .bar.lo{color:#f0503c}
+.petsite .ps-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.petsite button{font:16px/1 'Chewy',cursive;color:#fff;border:2px solid #155c26;border-radius:16px;padding:6px 0 5px;cursor:pointer;
+  background:linear-gradient(#9be86a,#3aa635 55%,#2c8a2a);text-shadow:1px 1px 0 #155c26;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+.petsite button.bad{background:linear-gradient(#ffb38a,#f0623c 55%,#c9401e);border-color:#8a2a10;text-shadow:1px 1px 0 #8a2a10}
+.petsite button.hot{background:linear-gradient(#ffe68a,#ffbf1f 55%,#e09a00);border-color:#8a5a00;text-shadow:1px 1px 0 #8a5a00}
+.petsite .ps-incs{display:flex;gap:10px;justify-content:space-between}
+.petsite .ps-inc{width:224px;align-items:center!important;display:flex;flex-direction:column;gap:4px;align-items:stretch;background:#f4fbff;border:1px solid #bcd;border-radius:8px;padding:4px}
+.petsite .ps-inc canvas{border-radius:6px;border:2px solid #3a8fd0}
+.petsite .ps-inc .sl{width:52px}
+.petsite .ps-inc .st,.petsite .ps-inc button{align-self:stretch}
+.petsite .ps-pantry{display:flex;justify-content:space-between;gap:6px}
+.petsite .ps-pantry span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#f4fbff;border:1px solid #bcd;border-radius:8px;padding:6px 2px;font-size:11px}
+.petsite .ps-pantry i{font-style:normal;color:#1a64b0;font-weight:bold}
+.petsite .ps-iname{font-weight:bold;color:#1a64b0;text-align:center}
+.petsite .ps-egg{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dotted #bcd}
+.petsite .ps-egg b{display:block;font-size:11px}
+.petsite .ps-egg a{font-size:10px;color:#1a64b0;text-decoration:underline}
+.petsite .ps-fact{display:flex;gap:10px;align-items:center;font-size:12px}
+.petsite .ps-seed{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dotted #bcd;font-size:11px}
+.petsite .ps-seed span{flex:1}.petsite .ps-seed b{color:#1a64b0}
+.petsite .ps-foot{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:10px;color:#777;padding:4px;background:#fff3c4;border-top:1px solid #e6d58a}
+
+/* =================== FIELD GUIDE =================== */
+.field{background:radial-gradient(ellipse at 50% 40%,#5a4030,#2a1d14);font:15px/1.45 'EB Garamond',Georgia,serif;color:#3a2a1c;padding:22px 16px 16px}
+.field .fg-book{position:relative;display:flex;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.field .fg-page{flex:1;position:relative;padding:22px 30px 34px;background:#efe3c4;display:flex;flex-direction:column;gap:6px}
+.field .fg-l{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#e6d6b0,#f1e6c9 8%,#efe3c4 88%,#d9c79f)}
+.field .fg-r{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#d6c399,#efe3c4 10%,#f1e6c9 92%,#e3d2aa)}
+.field .fg-page:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px rgba(120,80,30,.22)}
+.field .fg-tabs{position:absolute;top:-17px;right:40px;display:flex;gap:4px;z-index:2}
+.field .fg-tabs span{font:italic 14px 'IM Fell English',serif;padding:2px 12px 6px;background:#b9a27a;color:#3a2a1c;border-radius:5px 5px 0 0}
+.field .fg-tabs span:nth-child(2){background:#a8b08a}.field .fg-tabs span:nth-child(3){background:#c99a7a}.field .fg-tabs span:nth-child(4){background:#a9a0b8}
+.field .fg-tabs span.on{background:#efe3c4;position:relative;top:1px}
+.field .fg-run{font:italic 13px 'IM Fell English',serif;color:#7a6248;border-bottom:1px solid #b9a27a;padding-bottom:3px;display:flex;align-items:center;gap:6px}
+.field h2{font:400 26px/1.1 'IM Fell English',serif;color:#3a2a1c}
+.field h2 em{font-style:italic}
+.field h4{font:italic 17px 'IM Fell English',serif;margin-top:2px}
+.field figure canvas{border:1px solid #6b4f36;outline:1px solid #6b4f36;outline-offset:3px;margin:4px auto 0}
+.field figcaption{font-style:italic;font-size:13px;line-height:1.3;text-align:center;margin-top:8px;color:#5a4430}
+.field .fg-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:1px;font-size:14px}
+.field .fg-list li{display:flex;align-items:baseline;gap:6px}
+.field .fg-list .dots{flex:1;border-bottom:1px dotted #8a7050;transform:translateY(-4px)}
+.field .fg-handi{font:20px/1 'Caveat',cursive;color:#2e3b5e}
+.field .fg-num{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:italic 13px 'IM Fell English',serif;color:#7a6248}
+.field .fg-id{display:flex;gap:14px;align-items:center}
+.field .fg-id canvas{border:1px solid #6b4f36;background:rgba(255,255,255,.18)}
+.field .fg-id p{font-size:14px;line-height:1.5}
+.field .fg-latin{font-style:italic;font-size:16px!important}
+.field .fg-hand{font:21px/1.15 'Caveat',cursive;color:#2e3b5e;transform:rotate(-1deg)}
+.field .fg-gauges{display:flex;flex-direction:column;gap:4px}
+.field .st .sl{width:96px;font-size:14px}
+.field .st .sv{width:40px;font:19px/1 'Caveat',cursive;color:#2e3b5e}
+.field .bar{height:11px;border:1.5px solid #4a3322;border-radius:2px 5px 3px 4px;background:transparent}
+.field .bar i{background:repeating-linear-gradient(-55deg,#4a3322 0 1.2px,transparent 1.2px 4px)}
+.field .bar.lo i{background:repeating-linear-gradient(-55deg,#9a2a1a 0 1.2px,transparent 1.2px 4px)}
+.field .fg-stamps{display:flex;gap:12px;margin-top:auto;justify-content:center}
+.field .fg-stamps span{font:italic 16px 'IM Fell English',serif;color:#8a2a1a;border:2px double #8a2a1a;border-radius:50%;padding:7px 14px;transform:rotate(-4deg);opacity:.88}
+.field .fg-stamps span:nth-child(even){transform:rotate(3deg)}
+.field .fg-purse{justify-content:flex-end}
+.field .fg-hatch canvas{margin-top:8px}
+.field .fg-log{border-collapse:collapse;width:100%;font-size:14px}
+.field .fg-log th{font:italic 14px 'IM Fell English',serif;text-align:left;border-bottom:1px solid #6b4f36;padding:2px 4px}
+.field .fg-log td{border-bottom:1px dotted #8a7050;padding:3px 4px;vertical-align:middle}
+.field .fg-log td:nth-child(3),.field .fg-log td:nth-child(4){width:96px}
+.field .fg-log .bar{width:84px;flex:none}
+.field .fg-rem{display:block;font:19px/1 'Caveat',cursive;color:#2e3b5e}
+.field .fg-rem.bad{color:#9a2a1a}
+.field .fg-basket{display:flex;gap:24px}
+.field .fg-basket figure{display:flex;align-items:center;gap:8px}
+.field .fg-basket figcaption{margin:0;font-size:13px}
+.field .fg-bot{display:flex;gap:14px}
+.field .fg-plant{position:relative;width:250px;flex:none;padding-left:4px}
+.field .lab{position:absolute;left:162px;font:italic 13px 'IM Fell English',serif;white-space:nowrap}
+.field .lab:before{content:"";position:absolute;right:100%;top:50%;width:34px;border-top:1px solid #4a3322;margin-right:4px}
+.field .l1{top:20px}.field .l2{top:120px}.field .l3{top:200px}
+.field .fg-bot p{font-size:14px;margin-bottom:6px}
+.field .fg-seeds{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px}
+.field .fg-seeds span{display:flex;align-items:center;gap:6px}

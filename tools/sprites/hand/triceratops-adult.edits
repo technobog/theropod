@@ -1,26 +1,20 @@
-# Hand edits on top of the imported reference (x y chars; "_" keeps a pixel).
+# Hand edits, applied last (x y chars; "_" keeps a pixel, "." erases).
+# Coordinates are in the final canvas (4 rows taller than the import).
 # eye: brow line, yellow iris, 2x2 pupil, highlight, lower lid
-34 36 30000004
-34 37 0fe00ee0
-34 38 0ee00ee0
-34 39 30eeee04
-34 40 43000044
-# open mouth: dark red throat, pink tongue
-22 55 gghhhgg
-18 56 000ghhg
-# frill: cream epoccipitals (small bony points) along the right rim
-74 12 c
-73 13 cdd0
-74 14 b
-78 17 c
-77 18 cdd0
-78 19 b
-77 23 c
-76 24 cdd
-77 25 b
-77 29 c
-76 30 cdd
-77 31 b
-77 35 c
-76 36 cdd
-77 37 b
+34 40 30000004
+34 41 0fe00ee0
+34 42 0ee00ee0
+34 43 30eeee04
+34 44 43000044
+# open mouth: dark throat (g), pink tongue (h), lower jaw edge dropping
+# from the corner of the mouth to the front of the lower beak
+17 60 0ggggggggggg0
+16 61 0gghhhhhggg0cc
+15 62 0ghhhhhhhg0cdc
+14 63 00ghhhhhg0cdcc
+14 64 00gghhg0bdccd
+14 65 00ggg0bcddd
+15 66 00000bcdd
+# frill: a leftover dark speck
+50 14 93
+50 15 93

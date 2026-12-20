@@ -2,7 +2,7 @@
 
 A browser pet sim about hatching, raising and caring for real dinosaurs on your own ranch, inspired by the early-to-mid-2000s virtual pet sites.
 
-All of the game's art is hand-drawn by the project's artist. `docs/art-spec.md` lists every drawing the game needs, with sizes, file names and folders. Art files go in `art/`.
+All of the game's art is hand-drawn by the project's artist. `docs/art-spec.md` lists every drawing the game needs, with file names, folders and the few rules the code depends on. Art files go in `art/`.
 
 ## Direction
 

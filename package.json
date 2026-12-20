@@ -1,0 +1,8 @@
+{
+  "name": "theropod",
+  "private": true,
+  "description": "A dinosaur ranch pet game for the browser.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

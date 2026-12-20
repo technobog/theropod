@@ -36,11 +36,9 @@
       // Corner sizes for window.png and button*.png (9-slice).
       windowCorner: 16,
       buttonCorner: 8,
-      // Animation speed in frames per second.
-      fps: 6,
-      // Frame counts tried for each animation. The spec suggests these;
-      // the number in the file name is what counts.
-      frames: { blink: [2, 3], walk: [4, 6, 8, 3], eat: [2, 3, 4], effect: [3, 4] }
+      // All art is stills. Walking dinosaurs bob up and down by this much
+      // (screen units) so they don't just slide; 0 turns it off.
+      walkBob: 3
     },
 
     // Size of the gray box shown until a drawing exists, in screen units.

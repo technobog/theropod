@@ -22,13 +22,11 @@ Tell me which you're doing, because the game scales the two differently:
 - **Pixel art:** export at actual pixel size (100%, not scaled up). The game enlarges it by whole steps so every pixel stays a crisp square.
 - **Painted or smooth art:** export larger than it will appear on screen, for example twice the size, so it stays sharp on high-resolution screens. The game scales it smoothly.
 
-### Animations
+### Stills only, no animation
 
-An animation is a **strip**: all its frames side by side in one PNG, every frame the same width, left to right in playing order. Put the number of frames in the file name, for example `triceratops-adult-walk-4f.png` for a 4-frame walk.
+Every drawing is a single still picture: there are no animation frames to draw. The game brings the stills to life in code: dinosaurs glide around the ranch, turn to face where they're going, and switch between their still poses (standing, eating, sleeping, happy, sad).
 
-Every animation for one dinosaur stage uses the same frame size as that stage's still picture, so the dinosaur doesn't jump around when switching poses. If a pose needs more room, make the still's canvas bigger to match.
-
-Separate numbered files (`triceratops-adult-walk-1.png`, `-2`, ...) work too, if your drawing app makes strips awkward.
+Draw all the poses for one dinosaur stage on the same canvas size as its standing picture, so the dinosaur doesn't jump around when it switches poses. If a pose needs more room, make the standing picture's canvas bigger to match.
 
 ### Names and folders
 
@@ -36,14 +34,14 @@ Use lowercase and hyphens, no spaces: `species-stage-pose.png`.
 
 ```
 art/
-  dinos/      triceratops-adult-idle.png, triceratops-adult-walk-4f.png, ...
+  dinos/      triceratops-adult-idle.png, triceratops-adult-sleep.png, ...
   eggs/       triceratops-egg.png, triceratops-egg-hatching.png, ...
   plants/     horsetail-1.png, horsetail-2.png, horsetail-3.png, ...
   items/      food-fern.png, seed-ginkgo.png, ...
   props/      nest.png, heat-lamp-off.png, heat-lamp-on.png, ...
   scenes/     ranch.png, ranch-front.png, hatchery.png, garden.png, ...
   ui/         window.png, button.png, icon-amber.png, ...
-  effects/    heart-3f.png, zzz-3f.png, ...
+  effects/    heart.png, zzz.png, ...
   reference/  example drawings (the game doesn't load these)
 ```
 
@@ -53,25 +51,23 @@ Either upload the files here in our chat and I'll put them in the right folder, 
 
 ## What to draw
 
-**Phase 1** is the minimum to play the core loop: hatch an egg, raise a dinosaur, grow food. **Phase 2** adds life and polish. The game works with whatever exists and falls back to the still picture when an animation is missing.
+**Phase 1** is the minimum to play the core loop: hatch an egg, raise a dinosaur, grow food. **Phase 2** adds life and polish. The game works with whatever exists and shows the standing picture when another pose is missing.
 
 ### Dinosaurs
 
 Five species: Triceratops, Parasaurolophus, Spinosaurus, Dilophosaurus and Oviraptor. Each has three growth stages: **hatchling**, **juvenile** and **adult**.
 
-Poses for **each** species and stage:
+Poses for **each** species and stage, each a single still:
 
-| File | Frames | Phase | What it is |
-|---|---|---|---|
-| `…-idle.png` | 1 | 1 | Standing still, relaxed. Used whenever a pose is missing. |
-| `…-blink-2f.png` | 2 | 2 | Eyes open, eyes closed. The game blinks now and then. |
-| `…-walk-4f.png` | 4 (or as many as you like) | 2 | A walk loop for wandering around the ranch. |
-| `…-eat-2f.png` | 2 | 2 | Head down eating, head up chewing. |
-| `…-sleep.png` | 1 | 2 | Lying down, eyes shut. |
-| `…-happy.png` | 1 | 2 | After play or a treat. |
-| `…-sad.png` | 1 | 2 | Hungry, dirty, lonely or sick. |
+| File | Phase | What it is |
+|---|---|---|
+| `…-idle.png` | 1 | Standing, relaxed. Also used while walking, and whenever a pose is missing. |
+| `…-eat.png` | 2 | Head down, eating. Shown for a moment after a feed. |
+| `…-sleep.png` | 2 | Lying down, eyes shut. |
+| `…-happy.png` | 2 | After play or a favorite food. |
+| `…-sad.png` | 2 | Hungry, dirty, lonely or sick. |
 
-Frame counts are suggestions; the number in the file name tells the game how many there are. In Phase 1 that's 15 drawings (5 species × 3 stages). Example names: `parasaurolophus-juvenile-idle.png`, `oviraptor-hatchling-walk-4f.png`.
+In Phase 1 that's 15 drawings (5 species × 3 stages). Example names: `parasaurolophus-juvenile-idle.png`, `oviraptor-hatchling-sleep.png`.
 
 ### Eggs
 
@@ -143,14 +139,14 @@ If any of these are drawn into a background instead, that's fine; tell me and I'
 
 For text, we'll pick a font that suits your art together. You could also draw your own letters later.
 
-### Effects (small animations, Phase 2)
+### Effects (small stills, Phase 2)
 
-`heart-3f.png` (affection), `zzz-3f.png` (sleeping), `stink-3f.png` (needs a wash), `sparkle-3f.png` (clean, hatched, harvested), `water-3f.png` (watering).
+Little pictures the game pops up and floats or fades in code: `heart.png` (affection), `zzz.png` (sleeping), `stink.png` (needs a wash), `sparkle.png` (clean, hatched, harvested), `water.png` (watering).
 
 ## Counts
 
 - **Phase 1:** 15 dinosaurs, 10 eggs, 12 plant stages, 10 items, 3 scenes, 3 props (the nest and the lamp on and off) and 10 interface pieces (the window, three button states, the amber icon and five stat icons). That's 63 drawings.
-- **Phase 2:** the dinosaur animations and poses, the other eggs, items, scenes, props, icons and effects.
+- **Phase 2:** the other dinosaur poses, the other eggs, items, scenes, props, icons and effects.
 
 ## Things to tell me when you start
 

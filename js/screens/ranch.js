@@ -23,7 +23,7 @@
     if (!movers[d.id]) {
       var w = walkArea();
       var x = rand(w.x1, w.x2), y = rand(w.y1, w.y2);
-      movers[d.id] = { x: x, y: y, tx: x, ty: y, wait: rand(0.5, 3), facing: Math.random() < 0.5 ? 1 : -1, moving: false, mood: null, moodUntil: 0, blinkAt: rand(2, 6) };
+      movers[d.id] = { x: x, y: y, tx: x, ty: y, wait: rand(0.5, 3), facing: Math.random() < 0.5 ? 1 : -1, moving: false, mood: null, moodUntil: 0, walked: 0 };
     }
     return movers[d.id];
   }
@@ -60,28 +60,16 @@
     var now = performance.now() / 1000;
     if (d.sleeping) return 'sleep';
     if (m.mood && now < m.moodUntil) return m.mood;
-    if (m.moving) return 'walk';
     var st = d.stats;
     if (d.sick || st.fullness < 20 || st.cleanliness < 20 || st.happiness < 20) return 'sad';
     return 'idle';
   }
 
+  /* Each pose is a still; the standing picture stands in for any that's missing. */
   function showPose(e, d, pose) {
     var base = art(d);
     var idle = { name: base + '-idle' };
-    var choices;
-    switch (pose) {
-      case 'walk': choices = [{ name: base + '-walk', anim: 'walk' }, idle]; break;
-      case 'eat': choices = [{ name: base + '-eat', anim: 'eat' }, idle]; break;
-      case 'blink': choices = [{ name: base + '-blink', anim: 'blink', loop: false }, idle]; break;
-      default: choices = [{ name: base + '-' + pose }, idle];
-    }
-    if (pose === 'idle') choices = [idle];
-    if (pose === 'blink') {
-      e.sprite.show(choices, function () { e.pose = ''; });
-    } else {
-      e.sprite.show(choices);
-    }
+    e.sprite.show(pose === 'idle' ? [idle] : [{ name: base + '-' + pose }, idle]);
     e.pose = pose;
   }
 
@@ -121,16 +109,15 @@
           m.x += dx / dist * step;
           m.y += dy / dist * step;
           m.moving = true;
+          m.walked += step;
           if (Math.abs(dx) > 2) m.facing = dx > 0 ? 1 : -1;
         }
       }
       var pose = poseFor(d, m);
-      if (pose === 'idle' && e.pose === 'blink') pose = 'blink';
-      else if (pose === 'idle' && now > m.blinkAt) {
-        m.blinkAt = now + rand(3, 8);
-        pose = 'blink';
-      }
       if (pose !== e.pose) showPose(e, d, pose);
+      // a little up-and-down step while walking, since the art is a still
+      var bob = m.moving ? Math.abs(Math.sin(m.walked / 9)) * C.art.walkBob : 0;
+      e.flip.style.bottom = bob.toFixed(1) + 'px';
 
       var drawnFacing = C.art.facing === 'left' ? -1 : 1;
       e.flip.classList.toggle('flipped', m.facing !== drawnFacing);

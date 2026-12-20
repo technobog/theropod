@@ -41,7 +41,7 @@ p { margin: 4px 0; }
   content: attr(data-label) "  (background not drawn yet)";
   position: absolute;
   left: 14px;
-  bottom: calc(var(--panel-h) + 6px);
+  top: calc(var(--hud-h) + 6px);
   color: #fff;
   font-size: 11px;
   background: rgba(0, 0, 0, .25);
